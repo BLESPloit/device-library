@@ -1,0 +1,65 @@
+{
+  "name": "Soundcore (generic) / P30i / R50i NC",
+  "description": "Generic Soundcore BLE vendor protocol plus a P30i/R50i-specific control set. Generic devices get the common protocol features (including LDAC); P30i/R50i use the dedicated menu without unsupported features. Also resolves Jieli RCSP and firmware-update UUIDs.",
+  "author": "mkl",
+  "manifest_version": 1,
+  "version": 1,
+  "notes": "Soundcore GATT: service 0187f5da-0000-1000-8000-00805f9b34fb, command characteristic 00007777-…, event/response characteristic 00008888-…. Frames host→device: 08ee000000 | cmd(2) | len(u16 LE) | body | checksum (sum mod 256). Device→host: 09ff0000 01 | cmd | len | body | checksum. Protocol details derived from OpenSCQ30/PairFree. The service requires BLE pairing (Just Works); test only on your own earbuds. The 66666666-…/77777777-… service is the firmware-update channel and is listed for resolution only.",
+  "uuids": "uuids.json",
+  "assets": {
+    "icon": "assets/icon.svg"
+  },
+  "roles": {
+    "observer": {
+      "entry": "observer/adv_decode.lua",
+      "priority": 50,
+      "scan_conditions": {
+        "one_of": [
+          { "device_name_regex": "(?i)(soundcore|p30i|r50i)" },
+          {
+            "service_uuid_128": [
+              "0187f5da00001000800000805f9b34fb",
+              "020cf5da00001000800000805f9b34fb",
+              "0205f5da00001000800000805f9b34fb",
+              "021cf5da00001000800000805f9b34fb"
+            ]
+          }
+        ]
+      }
+    },
+    "central": {
+      "scripts": [
+        {
+          "id": "main",
+          "title": "soundcore P30i / R50i NC",
+          "hint": "State, ANC, EQ, touch, multipoint, find, diagnostics and device toggles.",
+          "kind": "full_menu",
+          "entry": "central/dynamic.lua",
+          "menu": "central/menu.json",
+          "match": {
+            "fingerprint_or_services": true,
+            "fingerprint": {
+              "protocol": ["soundcore_p30i"]
+            },
+            "services": [
+              "0187f5da-0000-1000-8000-00805f9b34fb"
+            ]
+          }
+        },
+        {
+          "id": "generic",
+          "title": "Soundcore (generic)",
+          "hint": "Common Soundcore vendor protocol: noise control, EQ, touch, multipoint, LDAC and other toggles.",
+          "kind": "full_menu",
+          "entry": "central/generic.lua",
+          "menu": "central/generic_menu.json",
+          "match": {
+            "fingerprint": {
+              "protocol": ["soundcore_generic"]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
