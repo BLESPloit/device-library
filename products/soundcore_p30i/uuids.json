@@ -1,0 +1,68 @@
+{
+  "SVC_SOUNDCORE_CTRL": {
+    "type": "service",
+    "uuid": "0187f5da-0000-1000-8000-00805f9b34fb",
+    "name": "Soundcore control service",
+    "description": "Vendor GATT service used by the soundcore app. Command writes go to 0x7777; state and responses arrive on 0x8888."
+  },
+  "SVC_SOUNDCORE_020C": {
+    "type": "service",
+    "uuid": "020cf5da-0000-1000-8000-00805f9b34fb",
+    "name": "Soundcore control service (020C variant)",
+    "description": "Vendor GATT service variant used by some Soundcore BLE devices (e.g. soundcore Work). Same 0x7777/0x8888 layout."
+  },
+  "SVC_SOUNDCORE_0205": {
+    "type": "service",
+    "uuid": "0205f5da-0000-1000-8000-00805f9b34fb",
+    "name": "Soundcore control service (0205 variant)",
+    "description": "Vendor GATT service variant used by some Soundcore BLE devices (e.g. Liberty 5 Pro). Same 0x7777/0x8888 layout."
+  },
+  "SVC_SOUNDCORE_021C": {
+    "type": "service",
+    "uuid": "021cf5da-0000-1000-8000-00805f9b34fb",
+    "name": "Soundcore control service (021C variant)",
+    "description": "Vendor GATT service variant used by some Soundcore BLE devices (e.g. Sleep Earbuds 4 Pro). Same 0x7777/0x8888 layout."
+  },
+  "CHR_SOUNDCORE_CMD": {
+    "type": "characteristic",
+    "uuid": "00007777-0000-1000-8000-00805f9b34fb",
+    "name": "Soundcore command channel",
+    "description": "Host→device commands. Framing: 08ee000000 | cmd(2) | len(u16 LE) | body | sum8."
+  },
+  "CHR_SOUNDCORE_EVT": {
+    "type": "characteristic",
+    "uuid": "00008888-0000-1000-8000-00805f9b34fb",
+    "name": "Soundcore event / response channel",
+    "description": "Device→host responses, state and unsolicited events. Framing: 09ff0000 01 | cmd | len(u16 LE) | body | sum8."
+  },
+  "SVC_JIELI_RCSP": {
+    "type": "service",
+    "uuid": "0000ae00-0000-1000-8000-00805f9b34fb",
+    "name": "Jieli RCSP private service",
+    "description": "Jieli (杰理) Real-time Control and Streaming Protocol service. Separate from the Soundcore vendor control channel; used for control/OTA in Jieli-based audio hardware."
+  },
+  "CHR_JIELI_RCSP_WRITE": {
+    "type": "characteristic",
+    "uuid": "0000ae01-0000-1000-8000-00805f9b34fb",
+    "name": "Jieli RCSP write",
+    "description": "Write channel for RCSP frames (write without response in Jieli SDK)."
+  },
+  "CHR_JIELI_RCSP_NOTIFY": {
+    "type": "characteristic",
+    "uuid": "0000ae02-0000-1000-8000-00805f9b34fb",
+    "name": "Jieli RCSP notify",
+    "description": "Notify channel for RCSP responses and events."
+  },
+  "SVC_FW_UPDATE": {
+    "type": "service",
+    "uuid": "66666666-6666-6666-6666-666666666666",
+    "name": "Soundcore firmware update service",
+    "description": "Firmware-update channel (vendor-defined placeholder UUIDs). Resolution only; do not write here."
+  },
+  "CHR_FW_UPDATE": {
+    "type": "characteristic",
+    "uuid": "77777777-7777-7777-7777-777777777777",
+    "name": "Soundcore firmware update channel",
+    "description": "OTA/firmware transfer characteristic under the 66666666 service. Resolution only; avoid writes."
+  }
+}

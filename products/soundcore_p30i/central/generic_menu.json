@@ -1,0 +1,263 @@
+{
+  "initial_menu": "main",
+  "menus": [
+    {
+      "id": "main",
+      "title": "Soundcore (generic)",
+      "items": [
+        { "id": "read_state_raw", "label": "Read raw state" },
+        { "id": "get_battery", "label": "Read battery" },
+        { "id": "get_firmware", "label": "Read firmware + serial" },
+        { "id": "get_tws", "label": "Read TWS status" },
+        { "id": "open_sound", "label": "Noise control / ANC →" },
+        { "id": "open_eq", "label": "Equalizer →" },
+        { "id": "open_touch", "label": "Touch controls →" },
+        { "id": "open_device", "label": "Device settings →" },
+        { "id": "open_mp", "label": "Dual connection →" },
+        { "id": "open_diag", "label": "Diagnostics →" }
+      ]
+    },
+    {
+      "id": "sound",
+      "title": "Noise control",
+      "items": [
+        { "id": "set_normal", "label": "Normal (ANC off)" },
+        { "id": "set_transparency", "label": "Transparency" },
+        { "id": "set_anc", "label": "Noise cancelling" },
+        { "id": "open_cycle", "label": "Noise-control cycle →" },
+        { "id": "pop_menu", "label": "Back" }
+      ]
+    },
+    {
+      "id": "cycle",
+      "title": "Noise-control cycle",
+      "items": [
+        { "id": "set_cycle(7)", "label": "ANC + Transparency + Normal" },
+        { "id": "set_cycle(3)", "label": "ANC + Transparency" },
+        { "id": "set_cycle(5)", "label": "ANC + Normal" },
+        { "id": "set_cycle(6)", "label": "Transparency + Normal" },
+        { "id": "set_cycle(1)", "label": "ANC only" },
+        { "id": "set_cycle(2)", "label": "Transparency only" },
+        { "id": "set_cycle(4)", "label": "Normal only" },
+        { "id": "pop_menu", "label": "Back" }
+      ]
+    },
+    {
+      "id": "eq",
+      "title": "Equalizer",
+      "items": [
+        { "id": "set_eq(0)", "label": "Soundcore Signature" },
+        { "id": "set_eq(1)", "label": "Acoustic" },
+        { "id": "set_eq(2)", "label": "Bass Booster" },
+        { "id": "set_eq(3)", "label": "Bass Reducer" },
+        { "id": "set_eq(4)", "label": "Classical" },
+        { "id": "set_eq(5)", "label": "Podcast" },
+        { "id": "set_eq(6)", "label": "Dance" },
+        { "id": "set_eq(7)", "label": "Deep" },
+        { "id": "set_eq(8)", "label": "Electronic" },
+        { "id": "set_eq(9)", "label": "Flat" },
+        { "id": "set_eq(10)", "label": "Hip Hop" },
+        { "id": "set_eq(11)", "label": "Jazz" },
+        { "id": "set_eq(12)", "label": "Latin" },
+        { "id": "set_eq(13)", "label": "Lounge" },
+        { "id": "set_eq(14)", "label": "Piano" },
+        { "id": "set_eq(15)", "label": "Pop" },
+        { "id": "set_eq(16)", "label": "R&B" },
+        { "id": "set_eq(17)", "label": "Rock" },
+        { "id": "set_eq(18)", "label": "Small Speakers" },
+        { "id": "set_eq(19)", "label": "Spoken Word" },
+        { "id": "set_eq(20)", "label": "Treble Booster" },
+        { "id": "set_eq(21)", "label": "Treble Reducer" },
+        {
+          "id": "custom_eq",
+          "label": "Custom EQ (8 bands)…",
+          "input": {
+            "title": "Custom EQ",
+            "fields": [
+              {
+                "key": "values",
+                "label": "8 gains in dB (-6..6), comma separated",
+                "keyboard": "text",
+                "default": "0,0,0,0,0,0,0,0",
+                "required": true
+              }
+            ]
+          }
+        },
+        { "id": "pop_menu", "label": "Back" }
+      ]
+    },
+    {
+      "id": "touch",
+      "title": "Touch controls",
+      "items": [
+        {
+          "id": "set_touch",
+          "label": "Set touch action…",
+          "input": {
+            "title": "Set touch action",
+            "fields": [
+              {
+                "key": "side",
+                "label": "Side (L or R)",
+                "keyboard": "text",
+                "default": "L",
+                "max_length": 1,
+                "required": true
+              },
+              {
+                "key": "press",
+                "label": "Press (single/double/triple/long)",
+                "keyboard": "text",
+                "default": "single",
+                "required": true
+              },
+              {
+                "key": "action",
+                "label": "Action (volume_up, volume_down, previous_song, next_song, ambient_sound_mode, voice_assistant, play_pause, gaming_mode, off)",
+                "keyboard": "text",
+                "default": "play_pause",
+                "required": true
+              }
+            ]
+          }
+        },
+        { "id": "reset_touch", "label": "Reset touch controls to defaults" },
+        { "id": "touch_tone_on", "label": "Touch tone: On" },
+        { "id": "touch_tone_off", "label": "Touch tone: Off" },
+        { "id": "touch_lock_on", "label": "Touch lock: On" },
+        { "id": "touch_lock_off", "label": "Touch lock: Off" },
+        { "id": "pop_menu", "label": "Back" }
+      ]
+    },
+    {
+      "id": "device",
+      "title": "Device settings",
+      "items": [
+        { "id": "autoplay_on", "label": "Auto play/pause: On" },
+        { "id": "autoplay_off", "label": "Auto play/pause: Off" },
+        { "id": "gaming_on", "label": "Gaming mode: On" },
+        { "id": "gaming_off", "label": "Gaming mode: Off" },
+        { "id": "surround_on", "label": "Surround sound: On" },
+        { "id": "surround_off", "label": "Surround sound: Off" },
+        { "id": "lowbatt_on", "label": "Low-battery prompt: On" },
+        { "id": "lowbatt_off", "label": "Low-battery prompt: Off" },
+        { "id": "ldac_on", "label": "LDAC: On" },
+        { "id": "ldac_off", "label": "LDAC: Off" },
+        { "id": "ldac_read", "label": "Read LDAC state" },
+        { "id": "voiceprompt_on", "label": "Chinese voice prompt: On" },
+        { "id": "voiceprompt_off", "label": "Chinese voice prompt: Off" },
+        { "id": "voiceprompt_read", "label": "Read voice prompt state" },
+        { "id": "leakcomp_on", "label": "Sound leak compensation: On" },
+        { "id": "leakcomp_off", "label": "Sound leak compensation: Off" },
+        { "id": "wearingtone_on", "label": "Wearing tone: On" },
+        { "id": "wearingtone_off", "label": "Wearing tone: Off" },
+        {
+          "id": "volume_limit",
+          "label": "High-volume limit…",
+          "input": {
+            "title": "High-volume limit",
+            "fields": [
+              {
+                "key": "enabled",
+                "label": "Enabled (0 or 1)",
+                "keyboard": "number",
+                "default": "1",
+                "max_length": 1,
+                "required": true
+              },
+              {
+                "key": "db",
+                "label": "Limit in dB (75..100, multiple of 5)",
+                "keyboard": "number",
+                "default": "85",
+                "required": true
+              }
+            ]
+          }
+        },
+        { "id": "power_off", "label": "Power off" },
+        { "id": "open_auto_off", "label": "Auto power-off →" },
+        { "id": "pop_menu", "label": "Back" }
+      ]
+    },
+    {
+      "id": "auto_off",
+      "title": "Auto power-off",
+      "items": [
+        { "id": "auto_off(0)", "label": "10 minutes" },
+        { "id": "auto_off(1)", "label": "20 minutes" },
+        { "id": "auto_off(2)", "label": "30 minutes" },
+        { "id": "auto_off(3)", "label": "60 minutes" },
+        { "id": "auto_off_off", "label": "Disabled" },
+        { "id": "pop_menu", "label": "Back" }
+      ]
+    },
+    {
+      "id": "mp",
+      "title": "Dual connection",
+      "items": [
+        { "id": "mp_on", "label": "Dual connection: On" },
+        { "id": "mp_off", "label": "Dual connection: Off" },
+        { "id": "mp_list", "label": "Read connected devices (0B 01)" },
+        {
+          "id": "mp_disconnect",
+          "label": "Disconnect device…",
+          "input": {
+            "title": "Disconnect device",
+            "fields": [
+              {
+                "key": "mac",
+                "label": "LE MAC (12 hex chars)",
+                "keyboard": "hex",
+                "max_length": 17,
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "mp_connect",
+          "label": "Connect device…",
+          "input": {
+            "title": "Connect device",
+            "fields": [
+              {
+                "key": "mac",
+                "label": "LE MAC (12 hex chars)",
+                "keyboard": "hex",
+                "max_length": 17,
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "mp_forget",
+          "label": "Forget device…",
+          "input": {
+            "title": "Forget device",
+            "fields": [
+              {
+                "key": "mac",
+                "label": "LE MAC (12 hex chars)",
+                "keyboard": "hex",
+                "max_length": 17,
+                "required": true
+              }
+            ]
+          }
+        },
+        { "id": "pop_menu", "label": "Back" }
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "title": "Diagnostics",
+      "items": [
+        { "id": "usage_stats_clear", "label": "Clear usage statistics" },
+        { "id": "pop_menu", "label": "Back" }
+      ]
+    }
+  ]
+}
